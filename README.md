@@ -1,0 +1,66 @@
+# mail-sort
+
+Sortiert ein IMAP-Postfach. Bekannte Absender und Newsletter-Header laufen über Regeln, ohne Modell. Nur der Rest geht an ein lokales Ollama. Ohne `--apply` wird nichts verschoben.
+
+Die Ordner sind die echten Ordner auf dem Server. Bei Gmail sind das dieselben Labels wie in Thunderbird und in der Gmail-App. Papierkorb, Spam, Gesendet, Entwürfe und alles unter `[Gmail]/` werden nicht angelegt und nicht als Ziel benutzt.
+
+## Einrichten
+
+```bash
+cargo install --path .
+mkdir -p ~/.config/mail-sort
+cp config.example.toml ~/.config/mail-sort/config.toml
+cp categories.example.toml ~/.config/mail-sort/categories.toml
+cp rules.example.toml ~/.config/mail-sort/rules.toml
+cp prompt.md ~/.config/mail-sort/prompt.md
+```
+
+`config.toml` anpassen. Das Passwort nur in der Umgebung:
+
+```bash
+export MAIL_PASSWORD='…'
+```
+
+Für den Timer dieselbe Zeile in `~/.config/mail-sort/env` speichern, als `MAIL_PASSWORD=…`.
+
+Ollama muss laufen und das Modell aus `config.toml` geladen haben, sobald `rules_only` nicht gesetzt ist.
+
+## Befehle
+
+Alle Befehle mit `--config-dir ~/.config/mail-sort`, wenn die Dateien nicht im aktuellen Verzeichnis liegen.
+
+```bash
+mail-sort suggest
+```
+
+Schreibt `categories.suggested.toml` und `rules.suggested.toml` aus den letzten Mails und den schon vorhandenen Ordnern. Es wird nichts angelegt und nichts verschoben. Den Entwurf prüfen und danach als `categories.toml` und `rules.toml` übernehmen.
+
+```bash
+mail-sort init-folders
+```
+
+Legt fehlende Ordner aus `categories.toml` an. Vorhandene Labels bleiben.
+
+```bash
+mail-sort
+mail-sort --apply
+```
+
+Der erste Lauf protokolliert nur (`decisions.jsonl` und eine Zeile pro Mail). `--apply` verschiebt. Dieselbe Mail wird nicht erneut klassifiziert, solange Regeln, Kategorien, Prompt, Schwelle und Modell gleich bleiben. Eine Änderung daran entscheidet noch nicht verschobene Mails neu. `max_per_run` in `config.toml` begrenzt, wie viele neue Mails ein Lauf anfasst. `0` heißt alle offenen.
+
+## Timer
+
+Erst einschalten, wenn der Dry-Run passt.
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp contrib/mail-sort.service contrib/mail-sort.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now mail-sort.timer
+```
+
+Der Timer startet `mail-sort --apply` etwa alle fünf Minuten. Thunderbird muss dafür nicht offen sein. Verschobene Mails erscheinen dort, sobald der Ordner neu geladen wird.
+
+## Wenn etwas falsch liegt
+
+Die Mail in Thunderbird in den richtigen Ordner ziehen und eine Regel in `rules.toml` ergänzen. Der nächste Lauf kennt sie, ohne dass das Programm neu gebaut wird.

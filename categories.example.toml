@@ -1,0 +1,24 @@
+[[category]]
+id = "rechnung"
+folder = "Rechnungen"
+description = "Rechnungen, Mahnungen, Zahlungsbelege und Kontoauszüge."
+
+[[category]]
+id = "bestellung"
+folder = "Bestellungen"
+description = "Versand, Bestellbestätigung und Paketstatus."
+
+[[category]]
+id = "reise"
+folder = "Reisen"
+description = "Tickets, Hotels und Buchungsbestätigungen."
+
+[[category]]
+id = "newsletter"
+folder = "Newsletter"
+description = "Newsletter, Werbung und Massenmails, die keine Rechnung und keine Buchung sind."
+
+[[category]]
+id = "unsicher"
+folder = "Unsicher"
+description = "Nicht eindeutig. Lieber hier ablegen als falsch sortieren."

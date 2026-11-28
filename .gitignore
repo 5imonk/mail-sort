@@ -1,0 +1,9 @@
+/target
+config.toml
+categories.toml
+rules.toml
+state.json
+state.json.tmp
+decisions.jsonl
+*.suggested.toml
+env

@@ -1,0 +1,34 @@
+# Kopieren nach config.toml. Das Passwort steht nicht hier, sondern in MAIL_PASSWORD.
+
+[imap]
+host = "imap.gmail.com"
+port = 993
+user = "du@gmail.com"
+mailbox = "INBOX"
+tls = true
+
+[ollama]
+url = "http://localhost:11434"
+model = "qwen2.5:14b"
+num_ctx = 8192
+temperature = 0.0
+timeout_secs = 120
+keep_alive = "30m"
+num_predict = 128
+excerpt_chars = 2000
+
+[sort]
+# Ab dieser Sicherheit verschiebt das Modell. Darunter bleibt die Mail liegen.
+threshold = 0.8
+# true: nur Regeln, kein Modell.
+rules_only = false
+# leave: unsichere Mails bleiben im Posteingang.
+# unsicher: unsichere Mails wandern in die Kategorie mit der Id unsicher.
+below_threshold = "leave"
+# Wie viele der neuesten Mails `suggest` ansieht.
+suggest_sample = 200
+# 0 = alle noch nicht entschiedenen Mails. Sonst höchstens so viele neue pro Lauf.
+max_per_run = 100
+
+state_path = "state.json"
+log_path = "decisions.jsonl"

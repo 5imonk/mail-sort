@@ -1,0 +1,43 @@
+[[rule]]
+id = "newsletter-list-unsubscribe"
+category = "newsletter"
+kind = "header_exists"
+header = "List-Unsubscribe"
+
+[[rule]]
+id = "newsletter-list-id"
+category = "newsletter"
+kind = "header_exists"
+header = "List-Id"
+
+[[rule]]
+id = "newsletter-precedence-bulk"
+category = "newsletter"
+kind = "header_equals"
+header = "Precedence"
+value = "bulk"
+
+[[rule]]
+id = "newsletter-precedence-list"
+category = "newsletter"
+kind = "header_equals"
+header = "Precedence"
+value = "list"
+
+[[rule]]
+id = "example-shop"
+category = "bestellung"
+kind = "from_domain"
+value = "shop.example"
+
+[[rule]]
+id = "example-billing"
+category = "rechnung"
+kind = "from_address"
+value = "billing@example.com"
+
+[[rule]]
+id = "example-subject-rechnung"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)\\brechnung\\b"

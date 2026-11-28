@@ -1,0 +1,8 @@
+[Unit]
+Description=Mails per IMAP sortieren
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.config/mail-sort
+EnvironmentFile=%h/.config/mail-sort/env
+ExecStart=%h/.cargo/bin/mail-sort --config-dir %h/.config/mail-sort --apply
