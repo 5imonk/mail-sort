@@ -148,29 +148,22 @@ impl ImapSession {
 
 impl Drop for ImapSession {
     fn drop(&mut self) {
-        let _ = match &mut self.inner {
-            Transport::Tls(session) => session.logout(),
-            Transport::Plain(session) => session.logout(),
-        };
+        // Die imap-Crate panikt bei Tag-Desync (z. B. Gmail + ungelesene Untagged-Antworten).
+        // Logout ist Best Effort; die TCP-Verbindung schließt ohnehin.
+        let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            let _ = match &mut self.inner {
+                Transport::Tls(session) => session.logout(),
+                Transport::Plain(session) => session.logout(),
+            };
+        }));
     }
 }
 
 fn enable_utf8(session: &mut Transport) -> Result<bool> {
-    let caps = match session {
-        Transport::Tls(session) => session.capabilities(),
-        Transport::Plain(session) => session.capabilities(),
-    }
-    .map_err(|err| anyhow!("IMAP CAPABILITY fehlgeschlagen: {err}"))?;
-    let supported = caps.has_str("UTF8=ACCEPT");
-    drop(caps);
-    if !supported {
-        return Ok(false);
-    }
-    let enabled = match session {
-        Transport::Tls(session) => session.run_command_and_check_ok("ENABLE UTF8=ACCEPT"),
-        Transport::Plain(session) => session.run_command_and_check_ok("ENABLE UTF8=ACCEPT"),
-    };
-    Ok(enabled.is_ok())
+    // CAPABILITY/ENABLE auf Gmail bringt die imap-Crate (2.4) leicht aus dem Takt
+    // (Tag-Assertion). Modified UTF-7 reicht für Ordnernamen.
+    let _ = session;
+    Ok(false)
 }
 
 fn connect_tls(config: &ImapConfig, password: &str) -> Result<Transport> {
