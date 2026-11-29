@@ -79,10 +79,11 @@ impl ImapSession {
             .ok_or_else(|| anyhow!("Server liefert keine UIDVALIDITY für {mailbox}"))
     }
 
-    pub fn uids(&mut self) -> Result<Vec<u32>> {
+    pub fn uids(&mut self, unseen_only: bool) -> Result<Vec<u32>> {
+        let query = if unseen_only { "UNSEEN" } else { "ALL" };
         let mut uids = match &mut self.inner {
-            Transport::Tls(session) => session.uid_search("ALL"),
-            Transport::Plain(session) => session.uid_search("ALL"),
+            Transport::Tls(session) => session.uid_search(query),
+            Transport::Plain(session) => session.uid_search(query),
         }
         .map_err(|err| anyhow!("IMAP UID SEARCH fehlgeschlagen: {err}"))?;
         let mut list: Vec<u32> = uids.drain().collect();

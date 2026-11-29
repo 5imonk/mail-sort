@@ -75,7 +75,7 @@ pub fn sort(dir: &Path, apply: bool) -> Result<()> {
         }
     }
 
-    let mut uids = imap.uids()?;
+    let mut uids = imap.uids(loaded.config.sort.unread_only)?;
     uids.sort_unstable();
     let mut todo = Vec::new();
     for uid in uids.into_iter().rev() {
@@ -316,7 +316,7 @@ pub fn suggest(dir: &Path) -> Result<()> {
     let existing = imap.list_selectable()?;
     let uid_validity = imap.open_mailbox(&config.imap.mailbox, false)?;
     let _ = uid_validity;
-    let mut uids = imap.uids()?;
+    let mut uids = imap.uids(false)?;
     uids.sort_unstable();
     let sample = config.sort.suggest_sample.max(1);
     let chosen: Vec<u32> = uids.into_iter().rev().take(sample).collect();

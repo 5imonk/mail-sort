@@ -9,7 +9,7 @@ tls = true
 
 [ollama]
 url = "http://localhost:11434"
-model = "qwen2.5:14b"
+model = "qwen2.5:3b"
 num_ctx = 8192
 temperature = 0.0
 timeout_secs = 120
@@ -29,6 +29,8 @@ below_threshold = "leave"
 suggest_sample = 200
 # 0 = alle noch nicht entschiedenen Mails. Sonst höchstens so viele neue pro Lauf.
 max_per_run = 100
+# true: nur ungelesene Mails (IMAP UNSEEN) neu klassifizieren.
+unread_only = true
 
 state_path = "state.json"
 log_path = "decisions.jsonl"

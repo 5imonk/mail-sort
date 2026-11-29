@@ -103,6 +103,7 @@ pub fn inputs_hash(
     hasher.update([0xff]);
     hasher.update(config.sort.threshold.to_le_bytes());
     hasher.update([u8::from(config.sort.rules_only)]);
+    hasher.update([u8::from(config.sort.unread_only)]);
     let below = match config.sort.below_threshold {
         crate::config::BelowThreshold::Leave => 0u8,
         crate::config::BelowThreshold::Unsicher => 1u8,
@@ -202,6 +203,7 @@ mod tests {
                 below_threshold: BelowThreshold::Leave,
                 suggest_sample: 20,
                 max_per_run: 10,
+                unread_only: false,
             },
             state_path: "state.json".into(),
             log_path: "decisions.jsonl".into(),

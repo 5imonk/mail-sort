@@ -1,7 +1,14 @@
+# An aktuelle Gmail-/Thunderbird-Ordner angeglichen (Stand nach Grok-Filter).
+
 [[category]]
-id = "rechnung"
-folder = "Rechnungen"
-description = "Rechnungen, Mahnungen, Zahlungsbelege und Kontoauszüge."
+id = "finanzen"
+folder = "Finanzen"
+description = "Rechnungen, Mahnungen, Zahlungsbelege, Kreditkartenabrechnungen und ähnliche Finanzdokumente."
+
+[[category]]
+id = "konto"
+folder = "Konto"
+description = "Banking-Hinweise, Kontoauszüge, Online-Banking-Benachrichtigungen und Kontomeldungen."
 
 [[category]]
 id = "bestellung"
@@ -16,12 +23,27 @@ description = "Tickets, Hotels und Buchungsbestätigungen."
 [[category]]
 id = "jobs"
 folder = "Jobs"
-description = "Konkrete Stellenangebote und Job-Alerts (nicht LinkedIn-Netzwerk-Spam)."
+description = "Konkrete Stellenangebote und Job-Alerts."
 
 [[category]]
-id = "termine"
-folder = "Termine"
-description = "Terminbestätigungen und -erinnerungen, z. B. Physio und Arzt."
+id = "arbeit"
+folder = "Arbeit"
+description = "Berufliche Kommunikation, Arbeitskontext und Termine (z. B. Physio, Arzt), die nicht rein privat sind."
+
+[[category]]
+id = "dev"
+folder = "Dev"
+description = "Entwicklungstools, GitHub, CI, APIs, technische Produktupdates und Dev-Accounts."
+
+[[category]]
+id = "discgolf"
+folder = "Discgolf"
+description = "Disc-Golf: Turniere, PDGA, DGPT, Clubs und Ausrüstung."
+
+[[category]]
+id = "ultimate"
+folder = "Ultimate"
+description = "Ultimate Frisbee: Teams, Turniere, Ligen und Sportorganisation."
 
 [[category]]
 id = "spiele"
@@ -31,9 +53,14 @@ description = "Spielbenachrichtigungen, z. B. Board Game Arena. Nicht wichtig."
 [[category]]
 id = "newsletter"
 folder = "Newsletter"
-description = "Newsletter, Werbung und Massenmails, die keine Rechnung und keine Buchung sind."
+description = "Newsletter und informative Massenmails ohne starken Werbe-Charakter."
+
+[[category]]
+id = "werbung"
+folder = "Werbung"
+description = "Werbung, Promo, Rabatte, Black-Friday-Mails und reine Verkaufsangebote."
 
 [[category]]
 id = "unsicher"
 folder = "Unsicher"
-description = "Nicht eindeutig. Lieber hier ablegen als falsch sortieren."
+description = "Nicht eindeutig. Lieber hier ablegen als falsch sortieren. Nicht für alte Archive (Ordner Archiv)."

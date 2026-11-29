@@ -61,6 +61,9 @@ pub struct SortConfig {
     /// 0 heißt: alle noch nicht entschiedenen Mails in diesem Lauf.
     #[serde(default)]
     pub max_per_run: usize,
+    /// Nur ungelesene Mails (IMAP UNSEEN) neu klassifizieren.
+    #[serde(default)]
+    pub unread_only: bool,
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, PartialEq, Eq, Default)]

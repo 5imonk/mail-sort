@@ -8,7 +8,7 @@ value = "boardgamearena.com"
 
 [[rule]]
 id = "termine-treatsoft"
-category = "termine"
+category = "arbeit"
 kind = "from_domain"
 value = "emails.treatsoft.at"
 
@@ -72,37 +72,37 @@ value = "careercenter@univie.ac.at"
 # Rechnungen / Kreditkarte — vor Newsletter-Headern (card complete nutzt oft Precedence: bulk)
 [[rule]]
 id = "rechnung-raiffeisen-card"
-category = "rechnung"
+category = "finanzen"
 kind = "from_domain"
 value = "r-card-service.at"
 
 [[rule]]
 id = "rechnung-cardcomplete-umsatz"
-category = "rechnung"
+category = "finanzen"
 kind = "from_address"
 value = "umsatznachricht@cardcomplete.com"
 
 [[rule]]
 id = "rechnung-magenta"
-category = "rechnung"
+category = "finanzen"
 kind = "from_address"
 value = "rechnung@magenta.at"
 
 [[rule]]
 id = "rechnung-monatsrechnung"
-category = "rechnung"
+category = "finanzen"
 kind = "subject_regex"
 value = "(?i)Monatsrechnung"
 
 [[rule]]
 id = "rechnung-kontoauszug"
-category = "rechnung"
+category = "konto"
 kind = "subject_regex"
 value = "(?i)Kontoauszug"
 
 [[rule]]
 id = "rechnung-abrechnung"
-category = "rechnung"
+category = "finanzen"
 kind = "subject_regex"
 value = "(?i)\\bAbrechnung\\b"
 
@@ -216,19 +216,19 @@ value = "(?i)\\bBestell(ung|bestätigung)\\b"
 # Rechnungen / Zahlungsbelege (weitere Betreff-/PayPal-Regeln)
 [[rule]]
 id = "rechnung-betreff"
-category = "rechnung"
+category = "finanzen"
 kind = "subject_regex"
 value = "(?i)\\brechnung\\b"
 
 [[rule]]
 id = "rechnung-paypal-beleg"
-category = "rechnung"
+category = "finanzen"
 kind = "subject_regex"
 value = "(?i)Beleg für Ihre Zahlung"
 
 [[rule]]
 id = "rechnung-paypal-aktivitaeten"
-category = "rechnung"
+category = "finanzen"
 kind = "subject_regex"
 value = "(?i)PayPal-Aktivitäten"
 

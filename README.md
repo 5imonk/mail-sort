@@ -46,7 +46,7 @@ mail-sort
 mail-sort --apply
 ```
 
-Der erste Lauf protokolliert nur (`decisions.jsonl` und eine Zeile pro Mail). `--apply` verschiebt. Dieselbe Mail wird nicht erneut klassifiziert, solange Regeln, Kategorien, Prompt, Schwelle und Modell gleich bleiben. Eine Änderung daran entscheidet noch nicht verschobene Mails neu. `max_per_run` in `config.toml` begrenzt, wie viele neue Mails ein Lauf anfasst. `0` heißt alle offenen.
+Der erste Lauf protokolliert nur (`decisions.jsonl` und eine Zeile pro Mail). `--apply` verschiebt. Dieselbe Mail wird nicht erneut klassifiziert, solange Regeln, Kategorien, Prompt, Schwelle und Modell gleich bleiben. Eine Änderung daran entscheidet noch nicht verschobene Mails neu. `max_per_run` in `config.toml` begrenzt, wie viele neue Mails ein Lauf anfasst. `0` heißt alle offenen. Mit `unread_only = true` werden nur ungelesene Mails (IMAP `UNSEEN`) neu klassifiziert.
 
 ## Timer
 
