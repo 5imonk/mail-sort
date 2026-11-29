@@ -14,6 +14,21 @@ folder = "Reisen"
 description = "Tickets, Hotels und Buchungsbestätigungen."
 
 [[category]]
+id = "jobs"
+folder = "Jobs"
+description = "Konkrete Stellenangebote und Job-Alerts (nicht LinkedIn-Netzwerk-Spam)."
+
+[[category]]
+id = "termine"
+folder = "Termine"
+description = "Terminbestätigungen und -erinnerungen, z. B. Physio und Arzt."
+
+[[category]]
+id = "spiele"
+folder = "Spiele"
+description = "Spielbenachrichtigungen, z. B. Board Game Arena. Nicht wichtig."
+
+[[category]]
 id = "newsletter"
 folder = "Newsletter"
 description = "Newsletter, Werbung und Massenmails, die keine Rechnung und keine Buchung sind."

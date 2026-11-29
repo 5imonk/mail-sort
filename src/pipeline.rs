@@ -34,6 +34,7 @@ pub fn sort(dir: &Path, apply: bool) -> Result<()> {
     let mut state = State::load(&state_path)?;
 
     let mut imap = ImapSession::connect(&loaded.config.imap)?;
+    let existing_folders = imap.list_selectable()?;
     let uid_validity = imap.open_mailbox(&loaded.config.imap.mailbox, apply)?;
     let account = format!("{}@{}", loaded.config.imap.user, loaded.config.imap.host);
     state.prepare(&account, &loaded.config.imap.mailbox, uid_validity, &hash);
@@ -53,7 +54,7 @@ pub fn sort(dir: &Path, apply: bool) -> Result<()> {
     let ready = pending_moves.len();
     if apply {
         for (uid, decision) in &pending_moves {
-            match move_stored(&mut imap, *uid, decision) {
+            match move_stored(&mut imap, *uid, decision, &existing_folders) {
                 Ok(()) => {
                     log_stored(&log_path, *uid, decision, ACTION_MOVED)?;
                     if let Some(stored) = state.decisions.get_mut(uid) {
@@ -128,7 +129,8 @@ pub fn sort(dir: &Path, apply: bool) -> Result<()> {
 
         if apply && verdict.should_move {
             let folder = verdict.folder.clone().unwrap_or_default();
-            if let Err(err) = imap.move_uid(uid, &folder) {
+            let target = resolve_folder(&existing_folders, &folder);
+            if let Err(err) = imap.move_uid(uid, &target) {
                 errors += 1;
                 eprintln!("uid {uid}  {err:#}");
                 continue;
@@ -211,15 +213,23 @@ fn classify_mail(
     ))
 }
 
+fn resolve_folder(existing: &[String], folder: &str) -> String {
+    canonical_existing(existing, folder)
+        .unwrap_or(folder)
+        .to_string()
+}
+
 fn move_stored(
     imap: &mut ImapSession,
     uid: u32,
     decision: &crate::state::StoredDecision,
+    existing: &[String],
 ) -> Result<()> {
     let Some(folder) = decision.folder.as_deref() else {
         bail!("gespeicherte Entscheidung ohne Zielordner");
     };
-    imap.move_uid(uid, folder)
+    let target = resolve_folder(existing, folder);
+    imap.move_uid(uid, &target)
 }
 
 fn log_stored(

@@ -1,3 +1,112 @@
+# Spezifische Absender zuerst (sonst fängt List-Unsubscribe z. B. LinkedIn als Newsletter).
+
+[[rule]]
+id = "spiele-boardgamearena"
+category = "spiele"
+kind = "from_domain"
+value = "boardgamearena.com"
+
+[[rule]]
+id = "termine-treatsoft"
+category = "termine"
+kind = "from_domain"
+value = "emails.treatsoft.at"
+
+# LinkedIn: echte Stellen zuerst; Social/Updates danach als Newsletter
+[[rule]]
+id = "jobs-linkedin-alerts"
+category = "jobs"
+kind = "from_address"
+value = "jobalerts-noreply@linkedin.com"
+
+[[rule]]
+id = "jobs-linkedin-jobs"
+category = "jobs"
+kind = "from_address"
+value = "jobs-noreply@linkedin.com"
+
+[[rule]]
+id = "newsletter-linkedin-messages"
+category = "newsletter"
+kind = "from_address"
+value = "messages-noreply@linkedin.com"
+
+[[rule]]
+id = "newsletter-linkedin-updates"
+category = "newsletter"
+kind = "from_address"
+value = "updates-noreply@linkedin.com"
+
+[[rule]]
+id = "newsletter-linkedin-games"
+category = "newsletter"
+kind = "from_address"
+value = "games-discovery-noreply@linkedin.com"
+
+# Restliches LinkedIn (unbekannte Absender) eher Newsletter als Jobs
+[[rule]]
+id = "newsletter-linkedin-other"
+category = "newsletter"
+kind = "from_domain"
+value = "linkedin.com"
+
+[[rule]]
+id = "jobs-xing"
+category = "jobs"
+kind = "from_domain"
+value = "mail.xing.com"
+
+[[rule]]
+id = "jobs-devjobs"
+category = "jobs"
+kind = "from_domain"
+value = "devjobs.at"
+
+# Uni-Karriere: eher Veranstaltungen/Newsletter als konkrete Stellen
+[[rule]]
+id = "newsletter-univie-career"
+category = "newsletter"
+kind = "from_address"
+value = "careercenter@univie.ac.at"
+
+# Rechnungen / Kreditkarte — vor Newsletter-Headern (card complete nutzt oft Precedence: bulk)
+[[rule]]
+id = "rechnung-raiffeisen-card"
+category = "rechnung"
+kind = "from_domain"
+value = "r-card-service.at"
+
+[[rule]]
+id = "rechnung-cardcomplete-umsatz"
+category = "rechnung"
+kind = "from_address"
+value = "umsatznachricht@cardcomplete.com"
+
+[[rule]]
+id = "rechnung-magenta"
+category = "rechnung"
+kind = "from_address"
+value = "rechnung@magenta.at"
+
+[[rule]]
+id = "rechnung-monatsrechnung"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)Monatsrechnung"
+
+[[rule]]
+id = "rechnung-kontoauszug"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)Kontoauszug"
+
+[[rule]]
+id = "rechnung-abrechnung"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)\\bAbrechnung\\b"
+
+# Header-Erkennung für Massenmails
 [[rule]]
 id = "newsletter-list-unsubscribe"
 category = "newsletter"
@@ -24,20 +133,108 @@ kind = "header_equals"
 header = "Precedence"
 value = "list"
 
+# Newsletter-Absender ohne verlässliche List-Header
 [[rule]]
-id = "example-shop"
-category = "bestellung"
+id = "newsletter-viennale"
+category = "newsletter"
 kind = "from_domain"
-value = "shop.example"
+value = "viennale.at"
 
 [[rule]]
-id = "example-billing"
-category = "rechnung"
+id = "newsletter-gmx-mailings"
+category = "newsletter"
+kind = "from_domain"
+value = "mailings.gmx.net"
+
+[[rule]]
+id = "newsletter-audible"
+category = "newsletter"
+kind = "from_domain"
+value = "audible.de"
+
+[[rule]]
+id = "newsletter-discord"
+category = "newsletter"
+kind = "from_domain"
+value = "discord.com"
+
+[[rule]]
+id = "newsletter-observablehq"
+category = "newsletter"
+kind = "from_domain"
+value = "observablehq.com"
+
+[[rule]]
+id = "newsletter-meta"
+category = "newsletter"
+kind = "from_domain"
+value = "email.meta.com"
+
+[[rule]]
+id = "newsletter-microsoft-rewards"
+category = "newsletter"
+kind = "from_domain"
+value = "notifyemail.microsoftrewards.com"
+
+# Bestellungen / Versand
+[[rule]]
+id = "bestellung-amazon-betreff"
+category = "bestellung"
+kind = "subject_regex"
+value = "(?i)^(Bestellt:|Versendet:|In Zustellung:)"
+
+[[rule]]
+id = "bestellung-amazon-bestellbestaetigung"
+category = "bestellung"
 kind = "from_address"
-value = "billing@example.com"
+value = "bestellbestaetigung@amazon.de"
 
 [[rule]]
-id = "example-subject-rechnung"
+id = "bestellung-amazon-versand"
+category = "bestellung"
+kind = "from_address"
+value = "versandbestaetigung@amazon.de"
+
+[[rule]]
+id = "bestellung-amazon-tracking"
+category = "bestellung"
+kind = "from_address"
+value = "shipment-tracking@amazon.de"
+
+[[rule]]
+id = "bestellung-tennis-point"
+category = "bestellung"
+kind = "subject_regex"
+value = "(?i)Bestellung\\s+TP-\\d+"
+
+[[rule]]
+id = "bestellung-betreff"
+category = "bestellung"
+kind = "subject_regex"
+value = "(?i)\\bBestell(ung|bestätigung)\\b"
+
+# Rechnungen / Zahlungsbelege (weitere Betreff-/PayPal-Regeln)
+[[rule]]
+id = "rechnung-betreff"
 category = "rechnung"
 kind = "subject_regex"
 value = "(?i)\\brechnung\\b"
+
+[[rule]]
+id = "rechnung-paypal-beleg"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)Beleg für Ihre Zahlung"
+
+[[rule]]
+id = "rechnung-paypal-aktivitaeten"
+category = "rechnung"
+kind = "subject_regex"
+value = "(?i)PayPal-Aktivitäten"
+
+# Reisen / Ausweise
+[[rule]]
+id = "reise-ausweis-erinnerung"
+category = "reise"
+kind = "subject_regex"
+value = "(?i)(Reisepass|Personalausweis).*(läuft|ablauf)|Ausweiserinnerung"
