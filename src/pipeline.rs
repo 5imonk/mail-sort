@@ -210,6 +210,7 @@ fn classify_mail(
         &loaded.categories,
         loaded.config.sort.threshold,
         loaded.config.sort.below_threshold,
+        decide::weak_identity(&mail.from_raw, &mail.subject),
     ))
 }
 

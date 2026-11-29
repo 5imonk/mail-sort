@@ -31,7 +31,7 @@ impl Ollama {
         Ok(ModelAnswer {
             category: parsed.category,
             confidence: parsed.confidence,
-            reason: parsed.reason,
+            reason: truncate_reason(parsed.reason),
         })
     }
 
@@ -80,13 +80,22 @@ impl Ollama {
     }
 }
 
+pub const REASON_MAX_CHARS: usize = 80;
+
+fn truncate_reason(reason: String) -> String {
+    if reason.chars().count() <= REASON_MAX_CHARS {
+        return reason;
+    }
+    reason.chars().take(REASON_MAX_CHARS).collect()
+}
+
 fn classification_schema() -> Value {
     json!({
         "type": "object",
         "properties": {
             "category": {"type": "string"},
             "confidence": {"type": "number"},
-            "reason": {"type": "string"}
+            "reason": {"type": "string", "maxLength": REASON_MAX_CHARS}
         },
         "required": ["category", "confidence", "reason"]
     })
@@ -162,5 +171,12 @@ mod tests {
         let raw = "Hier:\n```json\n{\"category\":\"rechnung\",\"confidence\":0.9,\"reason\":\"klar\"}\n```";
         let value: ModelJson = serde_json::from_str(&extract_json(raw)).unwrap();
         assert_eq!(value.category, "rechnung");
+    }
+
+    #[test]
+    fn truncates_long_reason() {
+        let long = "x".repeat(120);
+        let short = truncate_reason(long);
+        assert_eq!(short.chars().count(), REASON_MAX_CHARS);
     }
 }

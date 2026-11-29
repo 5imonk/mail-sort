@@ -19,7 +19,7 @@ excerpt_chars = 2000
 
 [sort]
 # Ab dieser Sicherheit verschiebt das Modell. Darunter bleibt die Mail liegen.
-threshold = 0.8
+threshold = 0.85
 # true: nur Regeln, kein Modell.
 rules_only = false
 # leave: unsichere Mails bleiben im Posteingang.

@@ -1,0 +1,20 @@
+# Minimale Absolute-Regeln — Rest macht Grok/Gmail + Ollama.
+# Nach ~/.config/mail-sort/rules.toml kopieren bzw. mergen.
+
+[[rule]]
+id = "konto-google-accounts"
+category = "konto"
+kind = "from_address"
+value = "no-reply@accounts.google.com"
+
+[[rule]]
+id = "konto-google-noreply-accounts"
+category = "konto"
+kind = "from_address"
+value = "noreply-accounts@google.com"
+
+[[rule]]
+id = "termine-treatsoft"
+category = "privat_termine"
+kind = "from_domain"
+value = "emails.treatsoft.at"

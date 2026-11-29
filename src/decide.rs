@@ -43,13 +43,24 @@ pub fn no_rule() -> Verdict {
     }
 }
 
+/// Max. Confidence, wenn From oder Subject fehlen (Modell sonst oft zu sicher).
+pub const WEAK_IDENTITY_CONFIDENCE_CAP: f64 = 0.5;
+
+pub fn weak_identity(from_raw: &str, subject: &str) -> bool {
+    from_raw.trim().is_empty() || subject.trim().is_empty()
+}
+
 pub fn from_model(
     answer: ModelAnswer,
     categories: &[Category],
     global_threshold: f64,
     below: BelowThreshold,
+    weak_identity: bool,
 ) -> Verdict {
-    let confidence = normalize_confidence(answer.confidence);
+    let mut confidence = normalize_confidence(answer.confidence);
+    if weak_identity {
+        confidence = confidence.min(WEAK_IDENTITY_CONFIDENCE_CAP);
+    }
     let known = category_by_id(categories, &answer.category);
     let Some(category) = known else {
         return below_threshold(
@@ -147,9 +158,9 @@ mod tests {
             confidence: 0.4,
             reason: "vielleicht".into(),
         };
-        let left = from_model(answer.clone(), &categories(), 0.8, BelowThreshold::Leave);
+        let left = from_model(answer.clone(), &categories(), 0.8, BelowThreshold::Leave, false);
         assert!(!left.should_move);
-        let unsure = from_model(answer, &categories(), 0.8, BelowThreshold::Unsicher);
+        let unsure = from_model(answer, &categories(), 0.8, BelowThreshold::Unsicher, false);
         assert_eq!(unsure.folder.as_deref(), Some("Unsicher"));
     }
 
@@ -160,7 +171,7 @@ mod tests {
             confidence: 0.99,
             reason: "sicher".into(),
         };
-        let verdict = from_model(answer, &categories(), 0.8, BelowThreshold::Leave);
+        let verdict = from_model(answer, &categories(), 0.8, BelowThreshold::Leave, false);
         assert!(!verdict.should_move);
         assert!(verdict.reason.contains("unbekannte Kategorie"));
     }
@@ -173,8 +184,23 @@ mod tests {
             confidence: 90.0,
             reason: "klar".into(),
         };
-        let verdict = from_model(answer, &categories(), 0.8, BelowThreshold::Leave);
+        let verdict = from_model(answer, &categories(), 0.8, BelowThreshold::Leave, false);
         assert!(verdict.should_move);
         assert_eq!(verdict.folder.as_deref(), Some("Rechnungen"));
+    }
+
+    #[test]
+    fn weak_identity_caps_confidence_and_leaves() {
+        assert!(weak_identity("", "Betreff"));
+        assert!(weak_identity("a@b.de", ""));
+        assert!(!weak_identity("a@b.de", "Betreff"));
+        let answer = ModelAnswer {
+            category: "rechnung".into(),
+            confidence: 0.95,
+            reason: "geraten".into(),
+        };
+        let verdict = from_model(answer, &categories(), 0.85, BelowThreshold::Leave, true);
+        assert!(!verdict.should_move);
+        assert!((verdict.confidence - WEAK_IDENTITY_CONFIDENCE_CAP).abs() < f64::EPSILON);
     }
 }
