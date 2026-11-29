@@ -1,66 +1,81 @@
-# An aktuelle Gmail-/Thunderbird-Ordner angeglichen (Stand nach Grok-Filter).
+# Spiegel der Gmail-/Thunderbird-Labels. Freund-/Familienmails: kein Ziel → unsicher/niedrige confidence.
 
 [[category]]
 id = "finanzen"
 folder = "Finanzen"
-description = "Rechnungen, Mahnungen, Zahlungsbelege, Kreditkartenabrechnungen und ähnliche Finanzdokumente."
+description = "Nur Belege: Rechnungen, Mahnungen, Kreditkarten-Monatsabrechnung, Steuerunterlagen, Zahlungsbestätigungen als Dokument. Abgrenzung: reine Banking-Pushs ohne Beleg → konto; Shop-Promo → werbung."
 
 [[category]]
 id = "konto"
 folder = "Konto"
-description = "Banking-Hinweise, Kontoauszüge, Online-Banking-Benachrichtigungen und Kontomeldungen."
+description = "Nur Kontozugang und Bankmeldungen: Login, 2FA/Sicherheit der Bank, „Nachricht im Online-Banking“, „Kontoauszug ist verfügbar“ (Hinweis, nicht der Beleg selbst). Abgrenzung: PDF-Rechnung eines Händlers → finanzen."
 
 [[category]]
 id = "bestellung"
 folder = "Bestellungen"
-description = "Versand, Bestellbestätigung und Paketstatus."
+description = "Kaufbestätigungen und Zustellung: Shop-Waren (Bestellt/Versendet/Paket), außerdem reine Bahn-Tickets von ÖBB/WESTbahn und vergleichbare Ticketkäufe innerhalb AT. Abgrenzung: Hotel/Flug/Urlaubspaket → reise; Restaurant-Tisch → privat_freizeit; reine Angebote ohne Kauf → werbung."
 
 [[category]]
 id = "reise"
 folder = "Reisen"
-description = "Tickets, Hotels und Buchungsbestätigungen."
+description = "Nur Reisen mit Unterkunft/Flug oder klarer Reisekontext: Flug, Hotelbuchung, Check-in, Passkontrolle, Mietwagen, Gästekarte am Urlaubsort, internationale Reise. Abgrenzung: reine ÖBB/WESTbahn-Tickets → bestellung; Restaurant → privat_freizeit; Shop-Paket → bestellung."
 
 [[category]]
 id = "jobs"
 folder = "Jobs"
-description = "Konkrete Stellenangebote und Job-Alerts."
+description = "Nur konkrete Stellen: Job-Alerts und „Company is hiring“ mit Jobbezug. Abgrenzung: Netzwerk-Spam/Posts ohne Stelle → newsletter oder werbung; berufliche 1:1-Mails → arbeit."
 
 [[category]]
 id = "arbeit"
 folder = "Arbeit"
-description = "Berufliche Kommunikation, Arbeitskontext und Termine (z. B. Physio, Arzt), die nicht rein privat sind."
+description = "Nur beruflicher Austausch: Arbeitgeber, Kollegen, Projekte, Arbeitsverträge. Abgrenzung: Stellenanzeigen → jobs; Coding-Tools → dev; Arzt/Physio → privat_termine; Freunde → unsicher."
 
 [[category]]
 id = "dev"
 folder = "Dev"
-description = "Entwicklungstools, GitHub, CI, APIs, technische Produktupdates und Dev-Accounts."
+description = "Nur Coding-Tooling: GitHub, GitLab, Cursor, OpenCode, CI/CD, Deploy, API/Keys, Package-Registry. Abgrenzung: allgemeine Tech-Newsletter → newsletter; Marketing der Tools → werbung."
 
 [[category]]
 id = "discgolf"
 folder = "Discgolf"
-description = "Disc-Golf: Turniere, PDGA, DGPT, Clubs und Ausrüstung."
+description = "Nur Disc Golf: PDGA, DGPT, Clubs, Turniere, Scheiben. Abgrenzung: anderes Outdoor (Komoot-Rad, Wandern) → privat_freizeit; Ultimate → ultimate."
 
 [[category]]
 id = "ultimate"
 folder = "Ultimate"
-description = "Ultimate Frisbee: Teams, Turniere, Ligen und Sportorganisation."
+description = "Nur Ultimate Frisbee: Teams, Ligen, Turniere, Verbände. Abgrenzung: Disc Golf → discgolf; anderer Sport → privat_freizeit."
 
 [[category]]
 id = "spiele"
 folder = "Spiele"
-description = "Spielbenachrichtigungen, z. B. Board Game Arena. Nicht wichtig."
+description = "Nur digitale Spielbenachrichtigungen (z. B. Board Game Arena Zug). Unwichtig. Abgrenzung: Sport/Events offline → privat_freizeit oder discgolf/ultimate."
 
 [[category]]
 id = "newsletter"
 folder = "Newsletter"
-description = "Newsletter und informative Massenmails ohne starken Werbe-Charakter."
+description = "Nur informative Serienmails und redaktionelle Updates ohne Kaufdruck (News, AGB/Privacy). Abgrenzung: Rabatt/Sale → werbung; Job-Alerts → jobs."
 
 [[category]]
 id = "werbung"
 folder = "Werbung"
-description = "Werbung, Promo, Rabatte, Black-Friday-Mails und reine Verkaufsangebote."
+description = "Nur Verkaufsdruck: Promo, Rabatte, Black Friday, Produktangebote, „jetzt kaufen“. Abgrenzung: Newsletter ohne Kaufabsicht → newsletter; Bestellstatus → bestellung."
+
+[[category]]
+id = "privat_termine"
+folder = "Privat/Termine"
+description = "Nur private Termine mit Datum/Ort wo du hin musst: Arzt, Physio, Radiologie, Friseur, Zahnarzt, Treatsoft. Abgrenzung: beruflicher Kalender → arbeit; Konzert/Kino ohne Terminpflicht-Charakter → privat_freizeit."
+
+[[category]]
+id = "privat_freizeit"
+folder = "Privat/Freizeit"
+description = "Nur Freizeit ohne Disc Golf/Ultimate: Restaurantreservierung, Kino, Konzert, Event, Kurs, Komoot/allgemeiner Sport. Abgrenzung: Hotelurlaub → reise; Physio → privat_termine; Disc Golf/Ultimate → eigene Labels."
+
+[[category]]
+id = "privat_haushalt"
+folder = "Privat/Haushalt & Behörden"
+description = "Nur Wohnung und Behörden: Hausverwaltung, Rauchfangkehrer, AMS, Magistrat, Meldewesen, Versicherungsrückrufe zum Haushalt. Abgrenzung: Rechnungsbeleg → finanzen; berufliche Versicherung → arbeit."
 
 [[category]]
 id = "unsicher"
 folder = "Unsicher"
-description = "Nicht eindeutig. Lieber hier ablegen als falsch sortieren. Nicht für alte Archive (Ordner Archiv)."
+description = "Nur wenn keine Kategorie klar passt. Persönliche Mails von Freunden/Familie hier mit niedriger confidence (bleiben faktisch im Posteingang bei below_threshold=leave). Nie Archiv."

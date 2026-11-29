@@ -8,7 +8,7 @@ value = "boardgamearena.com"
 
 [[rule]]
 id = "termine-treatsoft"
-category = "arbeit"
+category = "privat_termine"
 kind = "from_domain"
 value = "emails.treatsoft.at"
 
