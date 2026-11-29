@@ -12,15 +12,18 @@ Strikte Regeln:
 - Fehlt Absender oder Betreff: unsicher mit niedriger confidence (nicht raten).
 - Wähle die engste passende Kategorie. Bei Zweifel zwischen zwei: unsicher und confidence unter 0.8.
 - Freund-/Familienmails und sonstige persönliche 1:1-Mails: unsicher mit niedriger confidence (nicht arbeit, nicht privat_*).
+- Parent „Finanzen“ allein gibt es nicht — nur finanzen_banking, finanzen_investment, finanzen_belege, finanzen_versicherung.
+- finanzen_banking = Raiffeisen/Revolut/PayPal-Hinweise (z. B. fehlgeschlagene Zahlung), keine Broker.
+- finanzen_investment = Kommunalkredit Invest, Kraken, eToro. Nicht s.konzett@kommunalkredit.at (Arbeit/Notizen).
+- finanzen_belege = Rechnungen/Abrechnungen (Magenta, spusu, CardService, cardcomplete, Google Play, Meta, Stripe, Uber, PayPal-Beleg). Zahlungserinnerung ohne Beleg → unsicher/niedrige confidence.
+- finanzen_versicherung = VAV und Polizzen.
+- bestellung = nur Shop Bestellt/Versendet/Paket (+ ÖBB/WESTbahn-Kauf). Nicht Willhaben, nicht Calendly.
+- reise = Hotel/Flug/Urlaub/Eventtickets. FinanzOnline = privat_haushalt.
 - Google-Sicherheitswarnung / 2FA / Kontodaten: konto — nie arbeit.
-- bestellung = Shop-Warenversand und reine Bahn-Tickets (ÖBB, WESTbahn, Inland). Hotel/Flug/Urlaub = reise.
-- privat_freizeit = nur bestätigte Reservierung/Ticket/Kurs oder echte Aktivitätsmeldung. Promo, Upsell, „besuche uns“, App-Marketing, Community-Push = werbung — auch von Komoot, PBIKE, Sportplan, Restaurants.
-- konto = Account-Themen: AGB/Nutzungsbedingungen/Privacy-Updates, Konto eröffnet/erstellt, Login/2FA. Nicht newsletter.
 - privat_termine = Arzt/Physio/Friseur o. Ä. Nie arbeit.
-- discgolf und ultimate nur für genau diesen Sport. Komoot-Promo = werbung; echte Tour-Aktivität ohne Verkauf = privat_freizeit.
+- discgolf und ultimate nur für genau diesen Sport. Komoot-Promo = werbung.
 - Substack Reads / Magazine = newsletter, nicht privat_freizeit.
-- dev = GitHub/Cursor/OpenCode/CI. Nicht allgemeine Tech-Werbung.
-- Parent-Label „Privat“ allein gibt es nicht als Ziel — nur Privat/Termine, Privat/Freizeit, Privat/Haushalt & Behörden.
+- Parent-Label „Privat“ allein gibt es nicht — nur Privat/Termine, Privat/Freizeit, Privat/Haushalt & Behörden.
 - Ordner Archiv ist kein Ziel (nur historische Mails).
 
 E-Mail:

@@ -1,5 +1,5 @@
 # Minimale Absolute-Regeln — Rest macht Grok/Gmail + Ollama.
-# Nach ~/.config/mail-sort/rules.toml kopieren bzw. mergen.
+# Nach ~/.config/mail-sort/rules.toml (und hourly) kopieren bzw. mergen.
 
 [[rule]]
 id = "konto-google-accounts"
@@ -18,3 +18,46 @@ id = "termine-treatsoft"
 category = "privat_termine"
 kind = "from_domain"
 value = "emails.treatsoft.at"
+
+# Finanzen-Unterordner
+[[rule]]
+id = "belege-magenta"
+category = "finanzen_belege"
+kind = "from_address"
+value = "rechnung@magenta.at"
+
+[[rule]]
+id = "belege-cardcomplete"
+category = "finanzen_belege"
+kind = "from_address"
+value = "umsatznachricht@cardcomplete.com"
+
+[[rule]]
+id = "belege-rcard"
+category = "finanzen_belege"
+kind = "from_domain"
+value = "r-card-service.at"
+
+[[rule]]
+id = "banking-revolut"
+category = "finanzen_banking"
+kind = "from_domain"
+value = "revolut.com"
+
+[[rule]]
+id = "investment-kommunalkredit-invest"
+category = "finanzen_investment"
+kind = "from_domain"
+value = "kommunalkreditinvest.at"
+
+[[rule]]
+id = "investment-kraken"
+category = "finanzen_investment"
+kind = "from_domain"
+value = "kraken.com"
+
+[[rule]]
+id = "haushalt-finanzonline"
+category = "privat_haushalt"
+kind = "from_domain"
+value = "bmf.gv.at"

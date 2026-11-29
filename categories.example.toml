@@ -1,24 +1,40 @@
 # Spiegel der Gmail-/Thunderbird-Labels. Freund-/Familienmails: kein Ziel → unsicher/niedrige confidence.
+# Parent „Finanzen“ allein ist kein Ziel — nur die Unterordner.
 
 [[category]]
-id = "finanzen"
-folder = "Finanzen"
-description = "Nur Belege: Rechnungen, Mahnungen, Kreditkarten-Monatsabrechnung, Steuerunterlagen, Zahlungsbestätigungen als Dokument. Abgrenzung: reine Banking-Pushs ohne Beleg → konto; Shop-Promo → werbung."
+id = "finanzen_banking"
+folder = "Finanzen/Banking"
+description = "Bank-Hinweise (kein Beleg-PDF): Raiffeisen, Revolut, PayPal-Hinweise wie fehlgeschlagene Zahlung, Kontobewegungs-Pushs. Abgrenzung: Karten-/Monatsabrechnung als Dokument → finanzen_belege; Login/2FA → konto; Broker/Kraken/eToro → finanzen_investment."
+
+[[category]]
+id = "finanzen_investment"
+folder = "Finanzen/Investment"
+description = "Anlage und Broker: Kommunalkredit Invest, Kraken, eToro (ohne Proxyvote-Abstimmungen). Abgrenzung: eigene Notizen von s.konzett@kommunalkredit.at → arbeit oder unsicher; Bank-Pushs → finanzen_banking; Rechnungs-PDF → finanzen_belege."
+
+[[category]]
+id = "finanzen_belege"
+folder = "Finanzen/Belege"
+description = "Rechnungen und Abrechnungen als Beleg: Magenta, spusu, CardService, cardcomplete-Kartenabrechnung, Google Play, Meta, Stripe, Uber, PayPal-Zahlungsbeleg. Abgrenzung: Zahlungserinnerung ohne Beleg → eher unsicher/niedrige confidence (Inbox); Banking-Push → finanzen_banking; Bestellstatus → bestellung."
+
+[[category]]
+id = "finanzen_versicherung"
+folder = "Finanzen/Versicherung"
+description = "Private Versicherungspolizzen und -korrespondenz, z. B. VAV. Abgrenzung: berufliche Versicherung → arbeit; Behörden/Meldewesen → privat_haushalt; Rechnungsbeleg anderer Anbieter → finanzen_belege."
 
 [[category]]
 id = "konto"
 folder = "Konto"
-description = "Konto- und Account-Verwaltung (nicht nur Bank): Login/2FA/Sicherheit, Konto eröffnet/erstellt, Nutzungsbedingungen/AGB/Privacy-Policy-Updates, „Nachricht im Online-Banking“, Kontoauszug-Hinweis ohne Beleg. Abgrenzung: PDF-Rechnung → finanzen; redaktionelle News ohne Account-Bezug → newsletter; Promo → werbung."
+description = "Konto-/Account-Zugang: Login, 2FA/Sicherheit, Konto eröffnet/erstellt, AGB/Privacy-Updates, „Nachricht im Online-Banking“ ohne Beleg. Abgrenzung: Bank-Umsatz-Push → finanzen_banking; PDF-Rechnung → finanzen_belege; redaktionelle News → newsletter."
 
 [[category]]
 id = "bestellung"
 folder = "Bestellungen"
-description = "Kaufbestätigungen und Zustellung: Shop-Waren (Bestellt/Versendet/Paket), außerdem reine Bahn-Tickets von ÖBB/WESTbahn und vergleichbare Ticketkäufe innerhalb AT. Abgrenzung: Hotel/Flug/Urlaubspaket → reise; Restaurant-Tisch → privat_freizeit; reine Angebote ohne Kauf → werbung."
+description = "Nur Bestellbestätigung und Versand/Zustellung von Shop-Waren (Bestellt/Versendet/Paket). Auch reine ÖBB/WESTbahn-Ticketkäufe Inland. Abgrenzung: Willhaben-Anfragen und Calendly → nicht hier; Hotel/Flug/Eventtickets mit Reisekontext → reise; Rechnung ohne Bestellstatus → finanzen_belege; Promo → werbung."
 
 [[category]]
 id = "reise"
 folder = "Reisen"
-description = "Nur Reisen mit Unterkunft/Flug oder klarer Reisekontext: Flug, Hotelbuchung, Check-in, Passkontrolle, Mietwagen, Gästekarte am Urlaubsort, internationale Reise. Abgrenzung: reine ÖBB/WESTbahn-Tickets → bestellung; Restaurant → privat_freizeit; Shop-Paket → bestellung."
+description = "Reisekontext: Flug, Hotel, Check-in, Mietwagen, Event-/Eintrittstickets (z. B. UEFA), internationale Reise. Abgrenzung: reine ÖBB/WESTbahn-Kaufbestätigung → bestellung; Restaurant → privat_freizeit; Shop-Paket → bestellung."
 
 [[category]]
 id = "jobs"
@@ -28,7 +44,7 @@ description = "Nur konkrete Stellen: Job-Alerts und „Company is hiring“ mit 
 [[category]]
 id = "arbeit"
 folder = "Arbeit"
-description = "Nur beruflicher Austausch: Arbeitgeber, Kollegen, Projekte, Arbeitsverträge. Abgrenzung: Stellenanzeigen → jobs; Coding-Tools → dev; Arzt/Physio → privat_termine; Freunde → unsicher."
+description = "Nur beruflicher Austausch: Arbeitgeber, Kollegen, Projekte, Arbeitsverträge. Abgrenzung: Stellenanzeigen → jobs; Coding-Tools → dev; Arzt/Physio → privat_termine; Freunde → unsicher; Kommunalkredit-Arbeit (nicht Invest) → arbeit."
 
 [[category]]
 id = "dev"
@@ -53,12 +69,12 @@ description = "Nur digitale Spielbenachrichtigungen (z. B. Board Game Arena Zug)
 [[category]]
 id = "newsletter"
 folder = "Newsletter"
-description = "Nur informative Serienmails und redaktionelle Updates ohne Kaufdruck (News, Magazin, Substack Reads, Produkt-Blog). Abgrenzung: AGB/Nutzungsbedingungen/Privacy/Konto eröffnet → konto; Promo/Upsell/Sale → werbung; Job-Alerts → jobs."
+description = "Nur informative Serienmails und redaktionelle Updates ohne Kaufdruck (News, Magazin, Substack Reads, Produkt-Blog). Abgrenzung: AGB/Privacy/Konto → konto; Promo/Upsell/Sale → werbung; Job-Alerts → jobs."
 
 [[category]]
 id = "werbung"
 folder = "Werbung"
-description = "Verkaufsdruck und Marketing: Promo, Rabatte, Black Friday, Produktangebote, App-/Shop-Upsells („Mach das Abenteuer komplett“, „Besuche uns wieder“, „Get started“), Loyalty-Punkte-Push, Event-Werbung ohne gebuchte Reservierung. Auch Freizeit-/Sport-Shops und Community-Marketing. Abgrenzung: echte Reservierung/Ticketbestätigung → privat_freizeit; redaktionelle News ohne CTA → newsletter; Bestellstatus → bestellung."
+description = "Verkaufsdruck und Marketing: Promo, Rabatte, Black Friday, Produktangebote, App-/Shop-Upsells, Loyalty-Punkte-Push, Event-Werbung ohne gebuchte Reservierung. Abgrenzung: echte Reservierung → privat_freizeit; redaktionelle News → newsletter; Bestellstatus → bestellung."
 
 [[category]]
 id = "privat_termine"
@@ -68,14 +84,14 @@ description = "Nur private Termine mit Datum/Ort wo du hin musst: Arzt, Physio, 
 [[category]]
 id = "privat_freizeit"
 folder = "Privat/Freizeit"
-description = "Nur konkrete Freizeit-Vorgänge ohne Disc Golf/Ultimate: bestätigte Restaurant-/Kino-/Konzert-/Event-Reservierung oder Ticket, Kursanmeldung, echte Aktivitäts-Benachrichtigung (z. B. Tour abgeschlossen). Abgrenzung: Promo/Upsell/Community-Marketing derselben Anbieter → werbung; Substack/Magazine → newsletter; Hotelurlaub → reise; Physio → privat_termine; Disc Golf/Ultimate → eigene Labels."
+description = "Nur konkrete Freizeit-Vorgänge ohne Disc Golf/Ultimate: bestätigte Restaurant-/Kino-/Konzert-/Event-Reservierung oder Ticket, Kursanmeldung, echte Aktivitäts-Benachrichtigung. Abgrenzung: Promo/Upsell → werbung; Substack → newsletter; Hotelurlaub → reise; Physio → privat_termine."
 
 [[category]]
 id = "privat_haushalt"
 folder = "Privat/Haushalt & Behörden"
-description = "Nur Wohnung und Behörden: Hausverwaltung, Rauchfangkehrer, AMS, Magistrat, Meldewesen, Versicherungsrückrufe zum Haushalt. Abgrenzung: Rechnungsbeleg → finanzen; berufliche Versicherung → arbeit."
+description = "Wohnung und Behörden: Hausverwaltung, Rauchfangkehrer, AMS, Magistrat, Meldewesen, FinanzOnline, Behörden-Steuerportal. Abgrenzung: Rechnungsbeleg (Magenta etc.) → finanzen_belege; VAV-Polizze → finanzen_versicherung; berufliche Versicherung → arbeit."
 
 [[category]]
 id = "unsicher"
 folder = "Unsicher"
-description = "Nur wenn keine Kategorie klar passt. Persönliche Mails von Freunden/Familie hier mit niedriger confidence (bleiben faktisch im Posteingang bei below_threshold=leave). Nie Archiv."
+description = "Nur wenn keine Kategorie klar passt. Persönliche Mails von Freunden/Familie hier mit niedriger confidence (bleiben faktisch im Posteingang bei below_threshold=leave). Nie Archiv. Parent-Label Finanzen allein ist kein Ziel."

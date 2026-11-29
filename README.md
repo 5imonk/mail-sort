@@ -11,9 +11,10 @@ cargo install --path .
 mkdir -p ~/.config/mail-sort
 cp config.example.toml ~/.config/mail-sort/config.toml
 cp categories.example.toml ~/.config/mail-sort/categories.toml
-cp rules.example.toml ~/.config/mail-sort/rules.toml
+cp rules.safety.example.toml ~/.config/mail-sort/rules.toml
 cp prompt.md ~/.config/mail-sort/prompt.md
 ```
+
 
 `config.toml` anpassen. Das Passwort nur in der Umgebung:
 

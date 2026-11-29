@@ -69,42 +69,60 @@ category = "newsletter"
 kind = "from_address"
 value = "careercenter@univie.ac.at"
 
-# Rechnungen / Kreditkarte — vor Newsletter-Headern (card complete nutzt oft Precedence: bulk)
+# Finanzen/Belege — vor Newsletter-Headern (card complete nutzt oft Precedence: bulk)
 [[rule]]
-id = "rechnung-raiffeisen-card"
-category = "finanzen"
+id = "belege-raiffeisen-card"
+category = "finanzen_belege"
 kind = "from_domain"
 value = "r-card-service.at"
 
 [[rule]]
-id = "rechnung-cardcomplete-umsatz"
-category = "finanzen"
+id = "belege-cardcomplete-umsatz"
+category = "finanzen_belege"
 kind = "from_address"
 value = "umsatznachricht@cardcomplete.com"
 
 [[rule]]
-id = "rechnung-magenta"
-category = "finanzen"
+id = "belege-magenta"
+category = "finanzen_belege"
 kind = "from_address"
 value = "rechnung@magenta.at"
 
 [[rule]]
-id = "rechnung-monatsrechnung"
-category = "finanzen"
+id = "belege-monatsrechnung"
+category = "finanzen_belege"
 kind = "subject_regex"
 value = "(?i)Monatsrechnung"
 
 [[rule]]
-id = "rechnung-kontoauszug"
+id = "konto-kontoauszug"
 category = "konto"
 kind = "subject_regex"
 value = "(?i)Kontoauszug"
 
 [[rule]]
-id = "rechnung-abrechnung"
-category = "finanzen"
+id = "belege-abrechnung"
+category = "finanzen_belege"
 kind = "subject_regex"
 value = "(?i)\\bAbrechnung\\b"
+
+[[rule]]
+id = "investment-kommunalkredit-invest"
+category = "finanzen_investment"
+kind = "from_domain"
+value = "kommunalkreditinvest.at"
+
+[[rule]]
+id = "banking-revolut"
+category = "finanzen_banking"
+kind = "from_domain"
+value = "revolut.com"
+
+[[rule]]
+id = "haushalt-finanzonline"
+category = "privat_haushalt"
+kind = "from_domain"
+value = "bmf.gv.at"
 
 # Header-Erkennung für Massenmails
 [[rule]]
@@ -213,22 +231,22 @@ category = "bestellung"
 kind = "subject_regex"
 value = "(?i)\\bBestell(ung|bestätigung)\\b"
 
-# Rechnungen / Zahlungsbelege (weitere Betreff-/PayPal-Regeln)
+# Finanzen/Belege / Banking (weitere Betreff-/PayPal-Regeln)
 [[rule]]
-id = "rechnung-betreff"
-category = "finanzen"
+id = "belege-betreff"
+category = "finanzen_belege"
 kind = "subject_regex"
 value = "(?i)\\brechnung\\b"
 
 [[rule]]
-id = "rechnung-paypal-beleg"
-category = "finanzen"
+id = "belege-paypal-beleg"
+category = "finanzen_belege"
 kind = "subject_regex"
 value = "(?i)Beleg für Ihre Zahlung"
 
 [[rule]]
-id = "rechnung-paypal-aktivitaeten"
-category = "finanzen"
+id = "banking-paypal-aktivitaeten"
+category = "finanzen_banking"
 kind = "subject_regex"
 value = "(?i)PayPal-Aktivitäten"
 

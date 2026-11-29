@@ -404,7 +404,7 @@ mod tests {
         validate_setup(&categories, &rules, &config.imap.mailbox).unwrap();
         let prompt = fs::read_to_string(root.join("prompt.md")).unwrap();
         let rendered = render_prompt(&prompt, &categories, "From: a@b.de");
-        assert!(rendered.contains("rechnung"));
+        assert!(rendered.contains("finanzen_belege"));
         assert!(rendered.contains("From: a@b.de"));
         assert!(!rendered.contains("{{mail}}"));
     }
