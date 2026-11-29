@@ -15,7 +15,6 @@ cp rules.safety.example.toml ~/.config/mail-sort/rules.toml
 cp prompt.md ~/.config/mail-sort/prompt.md
 ```
 
-
 `config.toml` anpassen. Das Passwort nur in der Umgebung:
 
 ```bash
@@ -24,7 +23,20 @@ export MAIL_PASSWORD='…'
 
 Für den Timer dieselbe Zeile in `~/.config/mail-sort/env` speichern, als `MAIL_PASSWORD=…`.
 
-Ollama muss laufen und das Modell aus `config.toml` geladen haben, sobald `rules_only` nicht gesetzt ist.
+### Ollama
+
+Als User-Service (Daemon dauerhaft, Modell nur bei Bedarf im RAM dank `keep_alive` in `config.toml`):
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp contrib/ollama.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now ollama.service
+```
+
+Manuelle Dry-Runs (`mail-sort`) starten Ollama nicht selbst — solange `ollama.service` aktiv ist, reicht die API unter `http://localhost:11434`. Das Modell aus `config.toml` muss einmal geladen sein (`ollama pull …`).
+
+Wenn du abgemeldet bist und Timer/Ollama trotzdem laufen sollen: `loginctl enable-linger $USER`.
 
 ## Befehle
 
@@ -51,16 +63,17 @@ Der erste Lauf protokolliert nur (`decisions.jsonl` und eine Zeile pro Mail). `-
 
 ## Timer
 
-Erst einschalten, wenn der Dry-Run passt.
+Erst einschalten, wenn der Dry-Run passt. Der Stundenjob setzt voraus, dass `ollama.service` läuft (`Requires=`).
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp contrib/mail-sort.service contrib/mail-sort.timer ~/.config/systemd/user/
+cp contrib/ollama.service contrib/mail-sort.service contrib/mail-sort.timer ~/.config/systemd/user/
 systemctl --user daemon-reload
+systemctl --user enable --now ollama.service
 systemctl --user enable --now mail-sort.timer
 ```
 
-Der Timer startet `mail-sort --apply` etwa alle fünf Minuten. Thunderbird muss dafür nicht offen sein. Verschobene Mails erscheinen dort, sobald der Ordner neu geladen wird.
+Der Timer startet etwa stündlich: erst Dry-Run, dann `--apply` gegen `~/.config/mail-sort-hourly`. Thunderbird muss dafür nicht offen sein. Verschobene Mails erscheinen dort, sobald der Ordner neu geladen wird.
 
 ## Wenn etwas falsch liegt
 

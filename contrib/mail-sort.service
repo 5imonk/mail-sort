@@ -1,5 +1,7 @@
 [Unit]
 Description=Mails per IMAP sortieren
+After=ollama.service
+Requires=ollama.service
 
 [Service]
 Type=oneshot

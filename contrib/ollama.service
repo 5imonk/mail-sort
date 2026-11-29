@@ -1,0 +1,12 @@
+[Unit]
+Description=Ollama (lokal für mail-sort)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/ollama serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
